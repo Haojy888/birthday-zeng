@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生日快乐</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- 页面所有内容结构 -->
+    <div class="container">
+      <h1 class="title">🎂 生日快乐 🎂</h1>
+
+      <!-- 蛋糕区域 -->
+      <div class="cake-section">
+        <div class="cake-container">
+          <svg id="cakeSvg" viewBox="0 0 400 350">
+            <!-- 蛋糕SVG内容 -->
+            <g id="cakePlate">
+              <rect x="100" y="280" width="200" height="10" rx="5" fill="#e0e0e0"/>
+            </g>
+            <g id="cakeBottomLayer">
+              <rect x="120" y="200" width="160" height="80" rx="10" fill="#ffb6c1"/>
+            </g>
+            <g id="cakeMiddleLayer">
+              <rect x="140" y="150" width="120" height="50" rx="10" fill="#ffc0cb"/>
+            </g>
+            <g id="cakeTopLayer">
+              <rect x="160" y="120" width="80" height="30" rx="10" fill="#ffd6e0"/>
+            </g>
+            <g id="candle">
+              <rect x="195" y="80" width="10" height="40" fill="#ff69b4"/>
+              <circle id="flame" cx="200" cy="70" r="8" fill="#ffd700"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="controls">
+          <div class="color-controls">
+            <input type="color" id="colorPicker" value="#ffb6c1">
+            <input type="text" id="hexInput" value="#ffb6c1">
+            <button id="applyColor">应用颜色</button>
+            <button id="resetColor">重置颜色</button>
+          </div>
+          <div class="cake-buttons">
+            <button id="blowCandle">吹灭蜡烛</button>
+            <button id="lightCandle">点亮蜡烛</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 音乐控制 -->
+      <div class="music-controls">
+        <button id="playMusic">播放音乐</button>
+        <button id="pauseMusic">暂停音乐</button>
+        <div class="music-visualizer">
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+        </div>
+      </div>
+
+      <!-- 盲盒区域 -->
+      <div class="blind-box-section">
+        <h2>🎁 惊喜盲盒</h2>
+        <div class="blind-box-container" id="blindBoxContainer"></div>
+      </div>
+
+      <!-- 祝福区域 -->
+      <div class="wishes-section">
+        <h2>💌 祝福留言</h2>
+        <div class="wish-input">
+          <input type="text" id="wishInput" placeholder="写下你的祝福..." maxlength="30">
+          <button id="sendWish">发送祝福</button>
+        </div>
+        <div class="wish-container" id="wishContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="confettiCanvas"></canvas>
+  <script src="js/script.js"></script>
+</body>
+</html>
